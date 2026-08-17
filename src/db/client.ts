@@ -3,11 +3,19 @@ import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
 import * as schema from "./schema";
 
 function databaseUrl() {
-  return process.env.DATABASE_URL?.trim() || "file:local.db";
+  const url = process.env.DATABASE_URL?.trim();
+  const turso = process.env.TURSO_DATABASE_URL?.trim();
+  if (url && !url.startsWith("file:")) return url;
+  if (turso) return turso;
+  return url || "file:local.db";
 }
 
 function authToken() {
-  return process.env.DATABASE_AUTH_TOKEN?.trim() || undefined;
+  const url = databaseUrl();
+  const tursoToken = process.env.TURSO_AUTH_TOKEN?.trim();
+  const dbToken = process.env.DATABASE_AUTH_TOKEN?.trim();
+  if (url.startsWith("file:")) return dbToken || undefined;
+  return tursoToken || dbToken || undefined;
 }
 
 export function assertRemoteDatabase() {
