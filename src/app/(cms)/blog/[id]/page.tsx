@@ -6,6 +6,7 @@ import { parseMsg } from "@/lib/content";
 import { saveBlogAction } from "@/lib/actions";
 import { I18nFields, PageHeader } from "@/components/ui";
 import { SaveForm } from "@/components/save-form";
+import { ImageField } from "@/components/image-field";
 
 export default async function BlogEditPage({
   params,
@@ -37,10 +38,7 @@ export default async function BlogEditPage({
             <input id="author" name="author" defaultValue={row?.author ?? "Antonio"} />
           </div>
         </div>
-        <div className="field">
-          <label htmlFor="cover">Image de couverture (URL)</label>
-          <input id="cover" name="cover" defaultValue={row?.cover} />
-        </div>
+        <ImageField name="cover" label="Image de couverture" defaultValue={row?.cover} />
         <I18nFields name="excerpt" label="Chapô" defaultFr={excerpt.fr} defaultEn={excerpt.en} textarea />
         <I18nFields name="body" label="Article" defaultFr={body.fr} defaultEn={body.en} textarea />
         <label className="flex items-center gap-3 text-sm">

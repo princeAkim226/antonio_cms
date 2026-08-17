@@ -6,6 +6,7 @@ import { parseMsg } from "@/lib/content";
 import { savePlayerAction } from "@/lib/actions";
 import { I18nFields, PageHeader } from "@/components/ui";
 import { SaveForm } from "@/components/save-form";
+import { ImageField } from "@/components/image-field";
 
 export default async function PlayerEditPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -48,10 +49,7 @@ export default async function PlayerEditPage({ params }: { params: Promise<{ id:
               <option value="athletics">Athlétisme</option>
             </select>
           </div>
-          <div className="field">
-            <label>Photo (URL)</label>
-            <input name="photo" defaultValue={row?.photo} />
-          </div>
+          <ImageField name="photo" label="Photo" defaultValue={row?.photo} />
           <div className="field">
             <label>Vidéo YouTube (id)</label>
             <input name="videoId" defaultValue={row?.videoId ?? ""} />

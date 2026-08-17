@@ -5,6 +5,7 @@ import { partners } from "@/db/schema";
 import { savePartnerAction } from "@/lib/actions";
 import { PageHeader } from "@/components/ui";
 import { SaveForm } from "@/components/save-form";
+import { ImageField } from "@/components/image-field";
 
 export default async function PartnerEditPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -36,10 +37,7 @@ export default async function PartnerEditPage({ params }: { params: Promise<{ id
               <option value="africa">Afrique</option>
             </select>
           </div>
-          <div className="field">
-            <label>Photo (URL)</label>
-            <input name="photo" defaultValue={row?.photo} />
-          </div>
+          <ImageField name="photo" label="Photo" defaultValue={row?.photo} />
           <div className="field">
             <label>Document (URL)</label>
             <input name="document" defaultValue={row?.document} />

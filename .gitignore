@@ -38,6 +38,10 @@ yarn-error.log*
 *.db
 *.db-*
 
+# uploads
+/public/uploads/*
+!/public/uploads/.gitkeep
+
 # vercel
 .vercel
 

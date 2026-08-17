@@ -6,6 +6,7 @@ import { parseMsg } from "@/lib/content";
 import { saveStaffAction } from "@/lib/actions";
 import { I18nFields, PageHeader } from "@/components/ui";
 import { SaveForm } from "@/components/save-form";
+import { ImageField } from "@/components/image-field";
 
 export default async function StaffEditPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -30,14 +31,11 @@ export default async function StaffEditPage({ params }: { params: Promise<{ id: 
             <input name="office" defaultValue={row?.office} />
           </div>
           <div className="field">
-            <label>Photo (URL)</label>
-            <input name="photo" defaultValue={row?.photo} />
-          </div>
-          <div className="field">
             <label>Ordre</label>
             <input name="sortOrder" type="number" defaultValue={row?.sortOrder ?? 0} />
           </div>
         </div>
+        <ImageField name="photo" label="Photo" defaultValue={row?.photo} />
         <I18nFields name="role" label="Fonction" defaultFr={role.fr} defaultEn={role.en} />
       </SaveForm>
     </>

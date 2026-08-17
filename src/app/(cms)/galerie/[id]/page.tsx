@@ -6,6 +6,7 @@ import { parseMsg } from "@/lib/content";
 import { saveGalleryAction } from "@/lib/actions";
 import { I18nFields, PageHeader } from "@/components/ui";
 import { SaveForm } from "@/components/save-form";
+import { ImageField } from "@/components/image-field";
 
 export default async function GalleryEditPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -37,14 +38,11 @@ export default async function GalleryEditPage({ params }: { params: Promise<{ id
             </select>
           </div>
           <div className="field">
-            <label>Image (URL)</label>
-            <input name="image" defaultValue={row?.image} />
-          </div>
-          <div className="field">
             <label>YouTube id</label>
             <input name="videoId" defaultValue={row?.videoId ?? ""} />
           </div>
         </div>
+        <ImageField name="image" label="Image" defaultValue={row?.image} />
       </SaveForm>
     </>
   );
