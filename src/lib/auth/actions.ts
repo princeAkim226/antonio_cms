@@ -10,7 +10,6 @@ import { clearSessionCookie, setSessionCookie } from "./session";
 export type AuthState = { error?: string };
 
 export async function loginAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
-  await ensureSchema();
   const username = String(formData.get("username") ?? "")
     .trim()
     .toLowerCase();
@@ -18,6 +17,13 @@ export async function loginAction(_prev: AuthState, formData: FormData): Promise
   if (!username || !password) return { error: "Identifiant et mot de passe requis." };
 
   try {
+    if (!process.env.AUTH_SECRET?.trim()) {
+      return {
+        error:
+          "AUTH_SECRET manquant sur Vercel. Ajoute-le dans Settings → Environment Variables, puis redéploie.",
+      };
+    }
+    await ensureSchema();
     const [user] = await db
       .select()
       .from(users)
