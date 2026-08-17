@@ -1,3 +1,4 @@
+import { env } from "@/lib/env";
 import { eq } from "drizzle-orm";
 import { db } from "./client";
 import {
@@ -23,8 +24,8 @@ import {
 } from "./demo-content";
 
 export async function seedDatabase() {
-  const username = (process.env.ADMIN_USERNAME || "admin").toLowerCase();
-  const password = process.env.APP_PASSWORD || "antonio";
+  const username = (env("ADMIN_USERNAME") || "admin").toLowerCase();
+  const password = env("APP_PASSWORD") || "antonio";
   const existing = await db.select({ id: users.id }).from(users).limit(1);
   if (existing.length === 0) {
     await db.insert(users).values({

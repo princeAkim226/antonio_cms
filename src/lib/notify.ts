@@ -1,6 +1,8 @@
+import { env } from "@/lib/env";
+
 export async function notifyPublicSite() {
-  const base = process.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
-  const secret = process.env.REVALIDATE_SECRET?.trim();
+  const base = env("PUBLIC_SITE_URL").replace(/\/$/, "");
+  const secret = env("REVALIDATE_SECRET");
   if (!base || !secret) return;
   try {
     await fetch(`${base}/api/revalidate`, {

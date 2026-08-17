@@ -1,3 +1,4 @@
+import { env } from "@/lib/env";
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { NextResponse } from "next/server";
@@ -35,6 +36,6 @@ export async function POST(request: Request) {
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
 
-  const origin = (process.env.NEXT_PUBLIC_CMS_URL || new URL(request.url).origin).replace(/\/$/, "");
+  const origin = (env("NEXT_PUBLIC_CMS_URL") || new URL(request.url).origin).replace(/\/$/, "");
   return NextResponse.json({ url: `${origin}/uploads/${name}` });
 }

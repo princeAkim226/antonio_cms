@@ -1,10 +1,11 @@
+import { env } from "@/lib/env";
 import { createClient, type Client } from "@libsql/client";
 import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
 import * as schema from "./schema";
 
 function databaseUrl() {
-  const url = process.env.DATABASE_URL?.trim();
-  const turso = process.env.TURSO_DATABASE_URL?.trim();
+  const url = env("DATABASE_URL");
+  const turso = env("TURSO_DATABASE_URL");
   if (url && !url.startsWith("file:")) return url;
   if (turso) return turso;
   return url || "file:local.db";
@@ -12,8 +13,8 @@ function databaseUrl() {
 
 function authToken() {
   const url = databaseUrl();
-  const tursoToken = process.env.TURSO_AUTH_TOKEN?.trim();
-  const dbToken = process.env.DATABASE_AUTH_TOKEN?.trim();
+  const tursoToken = env("TURSO_AUTH_TOKEN");
+  const dbToken = env("DATABASE_AUTH_TOKEN");
   if (url.startsWith("file:")) return dbToken || undefined;
   return tursoToken || dbToken || undefined;
 }

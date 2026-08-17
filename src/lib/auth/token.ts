@@ -1,10 +1,12 @@
+import { env } from "@/lib/env";
+
 export const COOKIE_NAME = "antonio_cms_session";
 export const SESSION_TTL_MS = 1000 * 60 * 60 * 12;
 
 export type SessionPayload = { userId: string; expiresAt: number };
 
 function getAuthSecret() {
-  const secret = process.env.AUTH_SECRET?.trim();
+  const secret = env("AUTH_SECRET");
   if (!secret) {
     throw new Error("AUTH_SECRET manquant. Définis-le dans .env.local");
   }
