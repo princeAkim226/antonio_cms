@@ -42,11 +42,14 @@ CREATE TABLE IF NOT EXISTS players (
   video_id TEXT,
   academy_group TEXT,
   is_talent INTEGER NOT NULL DEFAULT 0,
+  is_contracted INTEGER NOT NULL DEFAULT 0,
   contract_year INTEGER,
+  contract_years TEXT,
   salary TEXT,
   market_value TEXT,
   club TEXT,
   free_agent_group TEXT,
+  remarks TEXT,
   published INTEGER NOT NULL DEFAULT 1,
   sort_order INTEGER NOT NULL DEFAULT 0
 );
@@ -95,4 +98,4 @@ CREATE TABLE IF NOT EXISTS blog_posts (
 );
 `;
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;

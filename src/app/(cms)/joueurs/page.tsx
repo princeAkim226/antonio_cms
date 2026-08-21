@@ -29,7 +29,13 @@ export default async function PlayersPage() {
                   {row.firstName} {row.lastName}
                 </td>
                 <td className="px-4 py-3 text-mist">
-                  {[row.academyGroup, row.isTalent ? "talent" : null, row.club ? "contrat" : null, row.freeAgentGroup]
+                  {[
+                    row.academyGroup,
+                    row.isTalent ? "talent" : null,
+                    row.isContracted ? "contrat" : null,
+                    row.club && !row.isContracted ? `club:${row.club}` : null,
+                    row.freeAgentGroup,
+                  ]
                     .filter(Boolean)
                     .join(" · ") || "—"}
                 </td>

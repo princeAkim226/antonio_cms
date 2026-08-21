@@ -51,8 +51,12 @@ export default async function PlayerEditPage({ params }: { params: Promise<{ id:
           </div>
           <ImageField name="photo" label="Photo" defaultValue={row?.photo} />
           <div className="field">
-            <label>Vidéo YouTube (id)</label>
+            <label>Vidéo YouTube (id, optionnel)</label>
             <input name="videoId" defaultValue={row?.videoId ?? ""} />
+          </div>
+          <div className="field">
+            <label>Club</label>
+            <input name="club" defaultValue={row?.club ?? ""} placeholder="À côté de la nationalité sur le site" />
           </div>
           <div className="field">
             <label>Académie</label>
@@ -61,6 +65,7 @@ export default async function PlayerEditPage({ params }: { params: Promise<{ id:
               <option value="u8-10">U8–U10</option>
               <option value="u10-14">U10–U14</option>
               <option value="u14-20">U14–U20</option>
+              <option value="u20-23">U20–U23</option>
             </select>
           </div>
           <div className="field">
@@ -75,29 +80,37 @@ export default async function PlayerEditPage({ params }: { params: Promise<{ id:
             </select>
           </div>
           <div className="field">
-            <label>Club (contrat)</label>
-            <input name="club" defaultValue={row?.club ?? ""} />
+            <label>Années de contrat</label>
+            <input
+              name="contractYears"
+              defaultValue={row?.contractYears ?? (row?.contractYear ? String(row.contractYear) : "")}
+              placeholder="ex. 2005-2010"
+            />
           </div>
           <div className="field">
-            <label>Année de contrat</label>
-            <input name="contractYear" type="number" defaultValue={row?.contractYear ?? ""} />
-          </div>
-          <div className="field">
-            <label>Salaire</label>
+            <label>Salaire (sous contrat)</label>
             <input name="salary" defaultValue={row?.salary ?? ""} />
           </div>
           <div className="field">
-            <label>Valeur marchande</label>
+            <label>Valeur marchande (sous contrat)</label>
             <input name="marketValue" defaultValue={row?.marketValue ?? ""} />
           </div>
         </div>
         <I18nFields name="position" label="Poste" defaultFr={position.fr} defaultEn={position.en} />
         <I18nFields name="nationality" label="Nationalité" defaultFr={nationality.fr} defaultEn={nationality.en} />
         <I18nFields name="bio" label="Bio" defaultFr={bio.fr} defaultEn={bio.en} textarea />
+        <div className="field">
+          <label>Remarque CMS</label>
+          <textarea name="remarks" rows={3} defaultValue={row?.remarks ?? ""} placeholder="Notes internes (free agents, suivi…)" />
+        </div>
         <div className="flex flex-wrap gap-6 text-sm">
           <label className="flex items-center gap-2">
             <input type="checkbox" name="isTalent" defaultChecked={row?.isTalent} />
             Talent
+          </label>
+          <label className="flex items-center gap-2">
+            <input type="checkbox" name="isContracted" defaultChecked={row?.isContracted} />
+            Joueur sous contrat
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" name="published" defaultChecked={row?.published ?? true} />

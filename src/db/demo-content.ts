@@ -18,7 +18,7 @@ export const site = {
   ],
 } as const;
 
-export type AcademyGroup = "u8-10" | "u10-14" | "u14-20";
+export type AcademyGroup = "u8-10" | "u10-14" | "u14-20" | "u20-23";
 export type Region = "europe" | "asia" | "america" | "africa";
 export type Sport = "football" | "basketball" | "boxing" | "athletics";
 export type FreeAgentGroup = "gk" | "def" | "mid" | "cam" | "st";
@@ -46,13 +46,16 @@ export type Player = {
   videoId?: string;
   academyGroup?: AcademyGroup;
   talent?: boolean;
+  /** Club actuel (talent, académie ou sous contrat) */
+  club?: string;
   contracted?: {
-    year: number;
+    years: string;
     salary: string;
     marketValue: string;
-    club: string;
   };
   freeAgentGroup?: FreeAgentGroup;
+  /** Remarque interne / CMS (free agents) */
+  remarks?: string;
 };
 
 export type Partner = {
@@ -230,6 +233,7 @@ export const players: Player[] = [
     sport: "football",
     academyGroup: "u10-14",
     talent: true,
+    club: "Académie Antonio Dakar",
     videoId: "1d_4iil8v0A",
     bio: bio(
       "Lecture du jeu supérieure à son âge. Leadership naturel.",
@@ -247,6 +251,7 @@ export const players: Player[] = [
     sport: "football",
     academyGroup: "u10-14",
     talent: true,
+    club: "Académie Antonio Dakar",
     videoId: "K6Dyhp5bL-s",
     bio: bio(
       "Finition froide, appels dans la profondeur. Très suivi par les scouts.",
@@ -279,6 +284,7 @@ export const players: Player[] = [
     sport: "football",
     academyGroup: "u14-20",
     talent: true,
+    club: "Génération Foot",
     videoId: "8nLGCZ9Yz_0",
     bio: bio(
       "Passeur et dribbleur. Dernière saison : 11 buts, 14 passes décisives.",
@@ -296,6 +302,7 @@ export const players: Player[] = [
     sport: "football",
     academyGroup: "u14-20",
     talent: true,
+    club: "Inter Miami CF Academy",
     videoId: "1d_4iil8v0A",
     bio: bio(
       "Athlétisme MLS, pied droit tranchant. Stage prévu en Europe.",
@@ -313,6 +320,7 @@ export const players: Player[] = [
     sport: "athletics",
     academyGroup: "u14-20",
     talent: true,
+    club: "ASC Jeanne d’Arc",
     bio: bio(
       "11.42 s à 16 ans. Programme mixte athlétisme / préparation football.",
       "11.42s at 16. Mixed athletics / football prep programme.",
@@ -327,8 +335,9 @@ export const players: Player[] = [
     nationality: nat("USA", "USA"),
     photo: img("photo-1546519638-68e109498ffc"),
     sport: "basketball",
-    academyGroup: "u14-20",
+    academyGroup: "u20-23",
     talent: true,
+    club: "Miami Heat Youth",
     bio: bio(
       "Vision et rythme. Piste NCAA et clubs européens suivis.",
       "Vision and tempo. NCAA and European clubs being tracked.",
@@ -343,11 +352,11 @@ export const players: Player[] = [
     nationality: nat("Côte d’Ivoire", "Ivory Coast"),
     photo: img("photo-1518091043644-c1d4457512c8"),
     sport: "football",
+    club: "CD Tenerife",
     contracted: {
-      year: 2025,
+      years: "2023-2025",
       salary: "€42k / mois",
       marketValue: "€4.8 M",
-      club: "CD Tenerife",
     },
     bio: bio(
       "Renard de surface. 14 buts en 28 matches lors de sa première saison européenne.",
@@ -363,11 +372,11 @@ export const players: Player[] = [
     nationality: nat("Mexique", "Mexico"),
     photo: img("photo-1526232761682-d26e03ac148e"),
     sport: "football",
+    club: "OL Reign",
     contracted: {
-      year: 2024,
+      years: "2022-2024",
       salary: "€28k / mois",
       marketValue: "€2.1 M",
-      club: "OL Reign",
     },
     bio: bio(
       "Volume de jeu et précision. Capitaine en sélection U23.",
@@ -383,11 +392,11 @@ export const players: Player[] = [
     nationality: nat("Brésil", "Brazil"),
     photo: img("photo-1489944440615-453fc2b6a9a9"),
     sport: "football",
+    club: "Genoa CFC",
     contracted: {
-      year: 2023,
+      years: "2021-2023",
       salary: "€55k / mois",
       marketValue: "€6.0 M",
-      club: "Genoa CFC",
     },
     bio: bio(
       "Projection et centres. Titulaire indiscutable depuis 18 mois.",
@@ -403,11 +412,11 @@ export const players: Player[] = [
     nationality: nat("Sénégal", "Senegal"),
     photo: img("photo-1536922246289-88c42f957773"),
     sport: "football",
+    club: "FC Fleury",
     contracted: {
-      year: 2026,
+      years: "2024-2026",
       salary: "€18k / mois",
       marketValue: "€1.4 M",
-      club: "FC Fleury",
     },
     bio: bio(
       "Première saison en D1. Progression rapide, dossier Europe ouvert.",
@@ -423,11 +432,11 @@ export const players: Player[] = [
     nationality: nat("Nigeria / USA", "Nigeria / USA"),
     photo: img("photo-1549719386-74dfcbf7dbed"),
     sport: "boxing",
+    club: "Miami Fight Club",
     contracted: {
-      year: 2025,
+      years: "2023-2025",
       salary: "Sur demande",
       marketValue: "Top 15 WBC",
-      club: "Miami Fight Club",
     },
     bio: bio(
       "18–1–0. Style technique, visé IBF 2027.",
