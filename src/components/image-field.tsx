@@ -24,14 +24,20 @@ export function ImageField({
       const body = new FormData();
       body.set("file", file);
       const res = await fetch("/api/upload", { method: "POST", body });
-      const data = (await res.json()) as { url?: string; error?: string };
+      let data: { url?: string; error?: string } = {};
+      try {
+        data = (await res.json()) as { url?: string; error?: string };
+      } catch {
+        setError(res.ok ? "Réponse invalide du serveur." : `Erreur serveur (${res.status}).`);
+        return;
+      }
       if (!res.ok || !data.url) {
-        setError(data.error || "Échec de l’envoi.");
+        setError(data.error || `Échec de l’envoi (${res.status}).`);
         return;
       }
       setUrl(data.url);
-    } catch {
-      setError("Impossible d’envoyer l’image.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Impossible d’envoyer l’image.");
     } finally {
       setBusy(false);
     }
